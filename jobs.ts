@@ -162,6 +162,7 @@ export async function checkMembers(guildId: string, ids: string[], presences: bo
     const id = beginJob("members", batches.length, `Checking which of ${ids.length} people are in the server.`);
     let set = checked.get(guildId);
     if (!set) checked.set(guildId, set = new Set());
+    let timeouts = 0;
 
     for (let i = 0; i < batches.length && isCurrent(id); i++) {
         if (!memberQueriesLeft(guildId)) return abortJob("Today's member lookup budget for this server is used up. It resets tomorrow, or raise it in the plugin settings.");
@@ -169,10 +170,13 @@ export async function checkMembers(guildId: string, ids: string[], presences: bo
         const found = await requestMembers({ guildId, userIds: batches[i], presences });
         if (!isCurrent(id)) break;
         if (found) {
+            timeouts = 0;
             for (const userId of batches[i]) {
                 set.add(userId);
                 if (!found.has(userId)) forgetMembership(userId, guildId);
             }
+        } else if (++timeouts >= MAX_TIMEOUTS) {
+            return abortJob(`Stopped after ${MAX_TIMEOUTS} member lookups in a row got no answer. Run again later to continue.`);
         }
         setJob({ done: i + 1 });
         refresh();

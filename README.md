@@ -2,7 +2,7 @@
 
 Equicord user plugin: finds people in a server or across all your servers by words in their bio, pronouns, names, roles, connections or status, filtered by friend status, and can find people whose avatar looks like an image you drop in.
 
-Open it from a server's context menu, the toolbox, or the "Profile" button it adds to Discord's search results header.
+Open it from a server's context menu or the toolbox. A user's context menu gets **Find Similar Avatars**, which opens it on people whose avatar looks like theirs. Both menu items can be turned off in the settings. It also adds a "Profile" button to Discord's search results header, which opens the profile of the person you searched messages from or mentions of.
 
 ## Remembering people
 
