@@ -13,6 +13,14 @@ export const PATTERNS = {
         beforeFiltersButton: /(?=\(0,\i\.jsx\)\(\i\.\i,\{[^}]{0,80}?icon:\i\.FiltersHorizontalIcon)/,
     },
 
+    /** Context menus this plugin adds to, and the ids of its items. */
+    menus: {
+        guild: ["guild-context", "guild-header-popout"],
+        user: "user-context",
+        searchItem: "vc-people-search",
+        similarItem: "vc-people-search-similar",
+    },
+
     webpack: {
         searchClasses: ["itemContainer", "item", "filterSublabelTextContainer", "groupWrapper", "groupHeader", "divider", "clearSearchHistory", "clearSearchHistoryIcon"],
         spamRequestStore: "SpamMessageRequestStore",

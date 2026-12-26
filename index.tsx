@@ -21,10 +21,10 @@ import { settings } from "./settings";
 import { logger } from "./state";
 
 const GuildMenuPatch: NavContextMenuPatchCallback = (children, { guild }: { guild?: Guild; }) => {
-    if (!guild) return;
+    if (!guild || !settings.store.searchMenuItem) return;
     children.push(
         <Menu.MenuItem
-            id="vc-people-search"
+            id={PATTERNS.menus.searchItem}
             label="Search People"
             action={() => openPeopleSearch(guild.id)}
         />
@@ -44,10 +44,10 @@ async function findSimilarAvatars(userId: string, avatar: string) {
 
 const UserMenuPatch: NavContextMenuPatchCallback = (children, { user }: { user?: User; }) => {
     const avatar = user?.avatar;
-    if (!user || !avatar) return;
+    if (!user || !avatar || !settings.store.similarMenuItem) return;
     children.push(
         <Menu.MenuItem
-            id="vc-people-search-similar"
+            id={PATTERNS.menus.similarItem}
             label="Find Similar Avatars"
             action={() => void findSimilarAvatars(user.id, avatar)}
         />
@@ -73,9 +73,8 @@ export default definePlugin({
     renderProfileButton: (searchContext: ComponentProps<typeof ProfileButton>["searchContext"]) => <ProfileButton searchContext={searchContext} />,
 
     contextMenus: {
-        "guild-context": GuildMenuPatch,
-        "guild-header-popout": GuildMenuPatch,
-        "user-context": UserMenuPatch,
+        ...Object.fromEntries(PATTERNS.menus.guild.map(menu => [menu, GuildMenuPatch])),
+        [PATTERNS.menus.user]: UserMenuPatch,
     },
 
     toolboxActions: {

@@ -105,6 +105,16 @@ export const settings = definePluginSettings({
         default: 300,
         stickToMarkers: true,
     },
+    searchMenuItem: {
+        type: OptionType.BOOLEAN,
+        description: "Show Search People in the context menu of servers.",
+        default: true,
+    },
+    similarMenuItem: {
+        type: OptionType.BOOLEAN,
+        description: "Show Find Similar Avatars in the context menu of users.",
+        default: true,
+    },
     clearCache: {
         type: OptionType.COMPONENT,
         component: ClearButtons,
